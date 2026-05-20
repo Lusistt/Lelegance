@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reservation</title>
+
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<section class="reservation-page">
+
+  <form class="reservation-form" action="reserve.php" method="POST">
+
+    <h1>Reserve Your Table</h1>
+
+    <input type="date" name="date" required>
+
+    <input type="time" name="time" required>
+
+    <select name="guests" required>
+      <option value="">Guests</option>
+      <option>1</option>
+      <option>2</option>
+      <option>3</option>
+      <option>4</option>
+      <option>5</option>
+      <option>6</option>
+    </select>
+    
+    <select name="wine" required>
+  <option value="">Select Wine</option>
+  <option value="red">Red Wine</option>
+  <option value="white">White Wine</option>
+  <option value="rose">Rosé Wine</option>
+  <option value="champagne">Champagne</option>
+  <option value="none">No Wine</option>
+</select>
+
+    <button type="submit">Continue</button>
+
+  </form>
+
+</section>
+
+</body>
+</html>

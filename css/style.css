@@ -1,0 +1,582 @@
+/* =========================
+   L'ELEGANCE LUXURY THEME
+========================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Poppins', sans-serif;
+    background:#0d0d0d;
+    color:#f5f5f5;
+    overflow-x:hidden;
+}
+
+/* =========================
+   COLORS
+========================= */
+
+:root{
+    --gold:#c8a96b;
+    --dark:#0d0d0d;
+    --soft-dark:#161616;
+    --light:#f5f5f5;
+    --gray:#aaaaaa;
+}
+
+/* =========================
+   NAVBAR
+========================= */
+
+.navbar{
+    width:100%;
+    padding:25px 8%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    position:absolute;
+    top:0;
+    z-index:1000;
+}
+
+.logo a{
+    text-decoration:none;
+    color:var(--light);
+    font-size:2rem;
+    font-family:'Playfair Display', serif;
+    letter-spacing:2px;
+}
+
+.nav-right{
+    display:flex;
+    gap:30px;
+}
+
+.nav-right a{
+    text-decoration:none;
+    color:var(--light);
+    font-weight:300;
+    transition:0.3s;
+}
+
+.nav-right a:hover{
+    color:var(--gold);
+}
+
+.center-logo{
+    margin:auto;
+}
+
+/* =========================
+   BUTTONS
+========================= */
+
+.gold-btn,
+.hero-btn,
+.reservation-form button{
+    background:transparent;
+    border:1px solid var(--gold);
+    color:var(--gold);
+    padding:12px 28px;
+    text-decoration:none;
+    cursor:pointer;
+    transition:0.4s;
+    font-weight:500;
+    letter-spacing:1px;
+}
+
+.gold-btn:hover,
+.hero-btn:hover,
+.reservation-form button:hover{
+    background:var(--gold);
+    color:#000;
+}
+
+/* =========================
+   HERO SECTION
+========================= */
+
+.hero{
+    height:100vh;
+    background:url("../images/hero.jpg") center/cover no-repeat;
+    position:relative;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+}
+
+.overlay{
+    position:absolute;
+    inset:0;
+    background:rgba(0,0,0,0.6);
+}
+
+.hero-content{
+    position:relative;
+    z-index:2;
+    max-width:700px;
+    padding:20px;
+}
+
+.subtitle{
+    color:var(--gold);
+    letter-spacing:4px;
+    margin-bottom:20px;
+    font-size:0.9rem;
+}
+
+.hero-content h1{
+    font-size:4rem;
+    font-family:'Playfair Display', serif;
+    margin-bottom:25px;
+    line-height:1.2;
+}
+
+.hero-text{
+    color:#d8d8d8;
+    margin-bottom:40px;
+    font-weight:300;
+    line-height:1.8;
+}
+
+/* =========================
+   ABOUT SECTION
+========================= */
+
+.about{
+    padding:120px 10%;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:60px;
+    align-items:center;
+    background:var(--soft-dark);
+}
+
+.about-text h2{
+    font-size:3rem;
+    font-family:'Playfair Display', serif;
+    margin:20px 0;
+}
+
+.section-small{
+    color:var(--gold);
+    letter-spacing:3px;
+}
+
+.about-text p{
+    color:#cccccc;
+    line-height:1.9;
+}
+
+.about-image img{
+    width:100%;
+    border-radius:10px;
+    object-fit:cover;
+    box-shadow:0 10px 40px rgba(0,0,0,0.5);
+}
+
+/* =========================
+   FEATURED DISHES
+========================= */
+
+.featured{
+    padding:120px 10%;
+}
+
+.section-title{
+    text-align:center;
+    margin-bottom:70px;
+}
+
+.section-title p{
+    color:var(--gold);
+    letter-spacing:3px;
+}
+
+.section-title h2{
+    font-size:3rem;
+    margin-top:15px;
+    font-family:'Playfair Display', serif;
+}
+
+.dish-grid,
+.menu-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:35px;
+}
+
+.dish-card,
+.menu-item{
+    background:#141414;
+    border:1px solid rgba(255,255,255,0.05);
+    border-radius:15px;
+    overflow:hidden;
+    transition:0.4s;
+}
+
+.dish-card:hover,
+.menu-item:hover{
+    transform:translateY(-10px);
+    box-shadow:0 15px 40px rgba(0,0,0,0.4);
+}
+
+.dish-card img,
+.menu-item img{
+    width:100%;
+    height:250px;
+    object-fit:cover;
+}
+
+.dish-info,
+.menu-content{
+    padding:30px;
+}
+
+.dish-info h3,
+.menu-content h3{
+    font-size:1.6rem;
+    margin-bottom:15px;
+    font-family:'Playfair Display', serif;
+}
+
+.dish-info p,
+.menu-content p{
+    color:#bcbcbc;
+    line-height:1.7;
+    margin-bottom:20px;
+}
+
+.dish-info span,
+.menu-content span{
+    color:var(--gold);
+    font-size:1.2rem;
+    font-weight:600;
+}
+
+/* =========================
+   MENU PAGE
+========================= */
+
+.menu-page{
+    padding:150px 10%;
+    min-height:100vh;
+}
+
+.menu-title{
+    text-align:center;
+    margin-bottom:80px;
+}
+
+.menu-title p{
+    color:var(--gold);
+    letter-spacing:3px;
+}
+
+.menu-title h1{
+    font-size:3.5rem;
+    font-family:'Playfair Display', serif;
+    margin-top:15px;
+}
+
+/* =========================
+   RESERVATION PAGE
+========================= */
+
+.reservation-page{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:
+    linear-gradient(rgba(0,0,0,0.7),
+    rgba(0,0,0,0.7)),
+    url("../images/reservation.jpg")
+    center/cover no-repeat;
+    padding:20px;
+}
+
+.reservation-form{
+    width:100%;
+    max-width:500px;
+    background:rgba(20,20,20,0.9);
+    padding:50px;
+    border-radius:20px;
+    backdrop-filter:blur(10px);
+    border:1px solid rgba(255,255,255,0.08);
+}
+
+.reservation-form h1{
+    text-align:center;
+    margin-bottom:40px;
+    font-family:'Playfair Display', serif;
+    font-size:2.5rem;
+}
+
+.reservation-form input,
+.reservation-form select{
+    width:100%;
+    padding:16px;
+    margin-bottom:25px;
+    background:#1d1d1d;
+    border:none;
+    color:white;
+    font-size:1rem;
+    outline:none;
+    border-radius:8px;
+}
+
+.reservation-form input:focus,
+.reservation-form select:focus{
+    border:1px solid var(--gold);
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media(max-width:900px){
+
+    .hero-content h1{
+        font-size:2.8rem;
+    }
+
+    .about{
+        grid-template-columns:1fr;
+    }
+
+    .navbar{
+        padding:20px 5%;
+    }
+
+    .nav-right{
+        gap:15px;
+    }
+
+    .section-title h2,
+    .menu-title h1,
+    .about-text h2{
+        font-size:2.2rem;
+    }
+}
+
+@media(max-width:600px){
+
+    .navbar{
+        flex-direction:column;
+        gap:20px;
+    }
+
+    .hero-content h1{
+        font-size:2.2rem;
+    }
+
+    .reservation-form{
+        padding:35px 25px;
+    }
+}
+/* =========================
+   AUTH PAGES (LOGIN / SIGNUP)
+========================= */
+
+.auth-container{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background: linear-gradient(rgba(0,0,0,0.85), rgba(0,0,0,0.85)),
+    url("../images/hero.jpg") center/cover no-repeat;
+    padding:20px;
+}
+
+.auth-form{
+    width:100%;
+    max-width:420px;
+    background:rgba(20,20,20,0.92);
+    padding:45px;
+    border-radius:18px;
+    border:1px solid rgba(200,169,107,0.2);
+    backdrop-filter: blur(10px);
+    box-shadow:0 20px 60px rgba(0,0,0,0.6);
+    text-align:center;
+}
+
+.auth-form h1{
+    font-family:'Playfair Display', serif;
+    font-size:2.2rem;
+    margin-bottom:30px;
+    color:var(--light);
+}
+
+.auth-form input{
+    width:100%;
+    padding:14px 16px;
+    margin-bottom:18px;
+    border:none;
+    outline:none;
+    border-radius:8px;
+    background:#1d1d1d;
+    color:#fff;
+    font-size:0.95rem;
+    border:1px solid rgba(255,255,255,0.05);
+    transition:0.3s;
+}
+
+.auth-form input:focus{
+    border:1px solid var(--gold);
+    box-shadow:0 0 10px rgba(200,169,107,0.3);
+}
+
+.auth-form button{
+    width:100%;
+    padding:14px;
+    border:1px solid var(--gold);
+    background:transparent;
+    color:var(--gold);
+    font-weight:500;
+    cursor:pointer;
+    letter-spacing:1px;
+    transition:0.4s;
+    margin-top:10px;
+}
+
+.auth-form button:hover{
+    background:var(--gold);
+    color:#000;
+}
+
+.auth-form a{
+    display:block;
+    margin-top:20px;
+    color:var(--gray);
+    text-decoration:none;
+    font-size:0.9rem;
+}
+
+.auth-form a:hover{
+    color:var(--gold);
+}
+
+/* =========================
+   DASHBOARD
+========================= */
+
+.dashboard{
+    min-height:100vh;
+    padding:120px 10%;
+    background:var(--dark);
+}
+
+.dashboard h1{
+    font-family:'Playfair Display', serif;
+    font-size:2.8rem;
+    margin-bottom:10px;
+}
+
+.dashboard h2{
+    margin-top:40px;
+    margin-bottom:20px;
+    font-family:'Playfair Display', serif;
+    color:var(--gold);
+}
+
+.logout-btn{
+    display:inline-block;
+    margin-top:20px;
+    padding:10px 20px;
+    border:1px solid var(--gold);
+    color:var(--gold);
+    text-decoration:none;
+    transition:0.3s;
+}
+
+.logout-btn:hover{
+    background:var(--gold);
+    color:#000;
+}
+
+/* TABLE STYLE */
+
+.dashboard table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:20px;
+    background:#141414;
+    border-radius:10px;
+    overflow:hidden;
+}
+
+.dashboard table th,
+.dashboard table td{
+    padding:15px;
+    text-align:left;
+    border-bottom:1px solid rgba(255,255,255,0.05);
+    color:#ddd;
+}
+
+.dashboard table th{
+    background:#1d1d1d;
+    color:var(--gold);
+    font-weight:500;
+}
+
+.dashboard table tr:hover{
+    background:#1a1a1a;
+}
+/* =========================
+   SUCCESS / CONFIRMATION PAGE
+========================= */
+
+.success-popup{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    background:
+    linear-gradient(rgba(0,0,0,0.85), rgba(0,0,0,0.85)),
+    url("../images/hero.jpg") center/cover no-repeat;
+    padding:20px;
+}
+
+.success-popup h1{
+    font-family:'Playfair Display', serif;
+    font-size:3rem;
+    color:var(--gold);
+    margin-bottom:20px;
+    letter-spacing:1px;
+}
+
+.success-popup p{
+    color:#d8d8d8;
+    font-size:1.1rem;
+    line-height:1.8;
+    max-width:600px;
+    margin-bottom:15px;
+}
+
+.success-popup a{
+    margin-top:30px;
+    display:inline-block;
+    padding:12px 26px;
+    border:1px solid var(--gold);
+    color:var(--gold);
+    text-decoration:none;
+    transition:0.4s;
+    letter-spacing:1px;
+}
+
+.success-popup a:hover{
+    background:var(--gold);
+    color:#000;
+    transform:translateY(-2px);
+}
