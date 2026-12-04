@@ -5,60 +5,420 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Menu | L'elegance</title>
 
-<link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css">
+
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
 </head>
 <body>
 
 <header class="navbar">
+  <div class="nav-left">
+    <a href="reservation.html" class="gold-btn">Reserve</a>
+  </div>
 
-  <div class="logo center-logo">
+  <div class="logo">
     <a href="index.html">L'elegance</a>
   </div>
 
+  <div class="nav-right">
+    <a href="menu.html">Menu</a>
+    <a href="login.html">Login</a>
+  </div>
 </header>
 
-<section class="menu-page">
+<section class="menu-page" style="background: url('images/menu.png') center/cover no-repeat fixed;">
+
 
   <div class="menu-title">
     <p>OUR MENU</p>
     <h1>Luxury Dining Selection</h1>
   </div>
 
-  <div class="menu-grid">
-
-    <div class="menu-item">
-      <img src="images/steak.jpg">
-
-      <div class="menu-content">
-        <h3>Wagyu Steak</h3>
-        <p>Japanese wagyu, truffle jus, smoked vegetables.</p>
-        <span>€68</span>
-      </div>
-    </div>
-
-    <div class="menu-item">
-      <img src="images/pasta.jpg">
-
-      <div class="menu-content">
-        <h3>Truffle Pasta</h3>
-        <p>Handmade pasta with parmesan cream and truffle.</p>
-        <span>€38</span>
-      </div>
-    </div>
-
-    <div class="menu-item">
-      <img src="images/dessert.jpg">
-
-      <div class="menu-content">
-        <h3>Golden Chocolate</h3>
-        <p>Dark chocolate sphere with edible gold.</p>
-        <span>€22</span>
-      </div>
-    </div>
-
+  <div class="menu-tabs">
+    <button class="tab-btn active" data-target="starters">Starters</button>
+    <button class="tab-btn" data-target="mains">Mains</button>
+    <button class="tab-btn" data-target="desserts">Desserts</button>
+    <button class="tab-btn" data-target="wines">Wine List</button> 
   </div>
 
+  <div class="menu-grid" style="display: flex !important; flex-direction: column !important; gap: 30px !important; max-width: 1000px !important; margin: 0 auto !important;">
+
+
+    <div class="menu-item reveal" data-category="starters">
+      <img src="images/searedscallops.jpg">
+      <div class="menu-content">
+        <div class="dish-header">
+          <h3>Seared Scallops</h3>
+          <span class="price-badge">€28</span>
+        </div>
+        <p>Pan-seared scallops, cauliflower purée, crispy prosciutto.</p>
+        <div class="dietary-tags"><span class="tag">GF</span></div>
+      </div>
+    </div>
+
+    <div class="menu-item reveal" data-category="starters">
+      <img src="images/burrata.jpg">
+      <div class="menu-content">
+        <div class="dish-header">
+          <h3>Heritage Burrata</h3>
+          <span class="price-badge">€24</span>
+        </div>
+        <p>Creamy burrata, heirloom tomatoes, basil oil, aged balsamic.</p>
+        <div class="dietary-tags"><span class="tag">V</span><span class="tag">GF</span></div>
+      </div>
+    </div>
+
+    <div class="menu-item reveal" data-category="starters">
+      <img src="images/tartare.jpg">
+      <div class="menu-content">
+        <div class="dish-header">
+          <h3>Beef Tartare</h3>
+          <span class="price-badge">€32</span>
+        </div>
+        
+        <p>Hand-cut Angus beef, truffle egg yolk, capers, toasted brioche.</p>
+        <div class="dietary-tags"><span class="tag">Nut Free</span></div>
+      </div>
+    </div>
+    <div class="menu-item reveal" data-category="starters">
+      <img src="images/foie_gras.jpg">
+      <div class="menu-content">
+        <div class="dish-header">
+          <h3>Foie Gras Terrine</h3>
+          <span class="price-badge">€36</span>
+        </div>
+        <p>Artisanal foie gras, fig compote, toasted brioche, sea salt.</p>
+        <div class="dietary-tags"><span class="tag">Nut Free</span></div>
+      </div>
+    </div>
+    <div class="menu-item reveal" data-category="starters">
+      <img src="images/caviar.jpg">
+      <div class="menu-content">
+        <div class="dish-header">
+          <h3>Oscietra Caviar</h3>
+          <span class="price-badge">€120</span>
+        </div>
+        <p>Premium Oscietra caviar served with traditional blinis and crème fraîche.</p>
+        <div class="dietary-tags"><span class="tag">Nut Free</span></div>
+      </div>
+    </div>
+
+    <div class="menu-item reveal" data-category="starters">
+      <img src="images/octopus.jpg">
+      <div class="menu-content">
+        <div class="dish-header">
+          <h3>Crispy Octopus</h3>
+          <span class="price-badge">€29</span>
+        </div>
+        <p>Slow-cooked octopus, fava bean purée, caper berries, lemon oil.</p>
+        <div class="dietary-tags"><span class="tag">GF</span><span class="tag">DF</span></div>
+      </div>
+    </div>
+
+
+
+    <div class="menu-item reveal" data-category="mains">
+      <img src="images/steak.jpg">
+      <div class="menu-content">
+        <div class="dish-header">
+          <h3>Wagyu Steak</h3>
+          <span class="price-badge">€68</span>
+        </div>
+        <p>Japanese wagyu, truffle jus, smoked vegetables.</p>
+        <div class="dietary-tags"><span class="tag">GF</span><span class="tag">Nut Free</span></div>
+      </div>
+    </div>
+
+    <div class="menu-item reveal" data-category="mains">
+      <img src="images/pasta.jpg">
+      <div class="menu-content">
+        <div class="dish-header">
+          <h3>Truffle Pasta</h3>
+          <span class="price-badge">€38</span>
+        </div>
+        <p>Handmade pasta with parmesan cream and truffle.</p>
+        <div class="dietary-tags"><span class="tag">V</span></div>
+      </div>
+    </div>
+
+    <div class="menu-item reveal" data-category="mains">
+      <img src="images/salmon.jpg">
+      <div class="menu-content">
+        <div class="dish-header">
+          <h3>Glazed Salmon</h3>
+          <span class="price-badge">€42</span>
+        </div>
+        <p>Miso-glazed wild salmon, ginger-infused bok choy, sesame.</p>
+        <div class="dietary-tags"><span class="tag">GF</span><span class="tag">DF</span></div>
+      </div>
+    </div>
+    
+
+    <div class="menu-item reveal" data-category="mains">
+      <img src="images/duck.jpg">
+      <div class="menu-content">
+        <div class="dish-header">
+          <h3>Spiced Duck Breast</h3>
+          <span class="price-badge">€46</span>
+        </div>
+        <p>Pan-roasted duck, cherry reduction, sweet potato purée.</p>
+        <div class="dietary-tags"><span class="tag">GF</span><span class="tag">DF</span></div>
+      </div>
+    </div>
+
+    <div class="menu-item reveal" data-category="mains">
+      <img src="images/lobster.jpg">
+      <div class="menu-content">
+        <div class="dish-header">
+          <h3>Butter Lobster</h3>
+          <span class="price-badge">€58</span>
+        </div>
+        <p>Poached Atlantic lobster tail, saffron risotto, sea greens.</p>
+        <div class="dietary-tags"><span class="tag">GF</span></div>
+      </div>
+    </div>
+
+    <div class="menu-item reveal" data-category="mains">
+      <img src="images/sea_bass.jpg">
+      <div class="menu-content">
+        <div class="dish-header">
+          <h3>Chilean Sea Bass</h3>
+          <span class="price-badge">€54</span>
+        </div>
+        <p>Pan-roasted sea bass, lemongrass broth, wild mushrooms, baby spinach.</p>
+        <div class="dietary-tags"><span class="tag">GF</span><span class="tag">DF</span></div>
+      </div>
+    </div>
+
+
+    <div class="menu-item reveal" data-category="mains">
+      <img src="images/lamb.jpg">
+      <div class="menu-content">
+        <div class="dish-header">
+          <h3>Crusted Lamb Rack</h3>
+          <span class="price-badge">€48</span>
+        </div>
+        <p>Herb-crusted rack of lamb, daphnoise potatoes, rosemary red wine reduction.</p>
+        <div class="dietary-tags"><span class="tag">Nut Free</span></div>
+      </div>
+    </div>
+
+
+    <div class="menu-item reveal" data-category="mains">
+      <img src="images/risotto.jpg">
+      <div class="menu-content">
+        <div class="dish-header">
+          <h3>Saffron & Gold Risotto</h3>
+          <span class="price-badge">€35</span>
+        </div>
+        <p>Acquerello rice, Iranian saffron, edible gold leaf, aged parmesan.</p>
+        <div class="dietary-tags"><span class="tag">V</span><span class="tag">GF</span></div>
+      </div>
+    </div>
+
+
+
+    <div class="menu-item reveal" data-category="desserts">
+      <img src="images/dessert.jpg">
+      <div class="menu-content">
+        <div class="dish-header">
+          <h3>Golden Chocolate</h3>
+          <span class="price-badge">€22</span>
+        </div>
+        <p>Dark chocolate sphere with edible gold.</p>
+        <div class="dietary-tags"><span class="tag">V</span><span class="tag">GF</span></div>
+      </div>
+    </div>
+
+    <div class="menu-item reveal" data-category="desserts">
+      <img src="images/souffle.jpg">
+      <div class="menu-content">
+        <div class="dish-header">
+          <h3>Grand Soufflé</h3>
+          <span class="price-badge">€18</span>
+        </div>
+        <p>Warm Madagascar vanilla soufflé with Grand Marnier ice cream.</p>
+        <div class="dietary-tags"><span class="tag">V</span></div>
+      </div>
+    </div>
+
+
+    <div class="menu-item reveal" data-category="desserts">
+      <img src="images/tiramisu.jpg">
+      <div class="menu-content">
+        <div class="dish-header">
+          <h3>Deconstructed Tiramisu</h3>
+          <span class="price-badge">€16</span>
+        </div>
+        <p>Espresso caviar, mascarpone mousse, coffee-soaked sponge.</p>
+        <div class="dietary-tags"><span class="tag">V</span></div>
+      </div>
+    </div>
+
+  
+
+    <div class="menu-item reveal" data-category="desserts">
+      <img src="images/pavlova.jpg">
+      <div class="menu-content">
+        <div class="dish-header">
+          <h3>Rose Pavlova</h3>
+          <span class="price-badge">€19</span>
+        </div>
+        <p>Crisp meringue, rosewater cream, fresh berries, litchi sorbet.</p>
+        <div class="dietary-tags"><span class="tag">V</span><span class="tag">GF</span></div>
+      </div>
+    </div>
+
+    <div class="menu-item reveal" data-category="desserts">
+      <img src="images/lava_cake.jpg">
+      <div class="menu-content">
+        <div class="dish-header">
+          <h3>Matcha Lava Cake</h3>
+          <span class="price-badge">€17</span>
+        </div>
+        <p>Warm molten matcha cake served with white chocolate ice cream.</p>
+        <div class="dietary-tags"><span class="tag">V</span></div>
+      </div>
+    </div>
+
+    <div class="menu-item reveal" data-category="desserts">
+      <img src="images/lemon_tart.jpg">
+      <div class="menu-content">
+        <div class="dish-header">
+          <h3>Yuzu Lemon Tart</h3>
+          <span class="price-badge">€15</span>
+        </div>
+        <p>Crispy pastry shell, tangy yuzu curd, Italian meringue, lime zest.</p>
+        <div class="dietary-tags"><span class="tag">V</span></div>
+      </div>
+    </div>
+ <div class="menu-item reveal" data-category="wines">
+      <img src="images/red_wine.jpg">
+      <div class="menu-content">
+        <div class="dish-header">
+          <h3>Château Margaux (Bordeaux)</h3>
+          <span class="price-badge">€180</span>
+        </div>
+        <p>Deep ruby color, complex aromas of black currants, violets, and elegant spice. Vintage 2018.</p>
+        <div class="dietary-tags"><span class="tag">Red</span><span class="tag">Dry</span></div>
+      </div>
+    </div>
+
+    <div class="menu-item reveal" data-category="wines">
+      <img src="images/white_wine.jpg">
+      <div class="menu-content">
+        <div class="dish-header">
+          <h3>Chablis Grand Cru (Burgundy)</h3>
+          <span class="price-badge">€110</span>
+        </div>
+        <p>Crisp and mineral white with flinty notes, citrus blossom, and a long, buttery finish. Vintage 2020.</p>
+        <div class="dietary-tags"><span class="tag">White</span><span class="tag">Dry</span></div>
+      </div>
+    </div>
+
+    <div class="menu-item reveal" data-category="wines">
+      <img src="images/rose_wine.jpg">
+      <div class="menu-content">
+        <div class="dish-header">
+          <h3>Domaine Ott Château de Selle</h3>
+          <span class="price-badge">€85</span>
+        </div>
+        <p>Pale pink Côtes de Provence rose. Notes of peach, apricot, and subtle ocean breeze freshness.</p>
+        <div class="dietary-tags"><span class="tag">Rosé</span><span class="tag">Elegant</span></div>
+      </div>
+    </div>
+
+    <div class="menu-item reveal" data-category="wines">
+      <img src="images/champagne.jpg">
+      <div class="menu-content">
+        <div class="dish-header">
+          <h3>Dom Pérignon Vintage</h3>
+          <span class="price-badge">€290</span>
+        </div>
+        <p>Iconic prestige cuvée. Luminous bubbles, brioche aromas, toasted almond notes, and vibrant acidity.</p>
+        <div class="dietary-tags"><span class="tag">Champagne</span><span class="tag">Sparkling</span></div>
+      </div>
+    </div>
+
 </section>
+
+
+</section>
+
+<section class="info-footer reveal">
+  <div class="info-grid">
+    <div class="info-box">
+      <h3>L'elegance</h3>
+      <p>Modern fine dining experience inspired by European luxury cuisine.</p>
+    </div>
+
+    <div class="info-box">
+      <h3>Opening Hours</h3>
+      <p>Mon - Fri: 18:00 - 00:00</p>
+      <p>Sat - Sun: 17:00 - 01:00</p>
+    </div>
+
+    <div class="info-box">
+      <h3>Contact</h3>
+      <p>Phone: +30 000 000 000</p>
+      <p>Email: info@lelegance.com</p>
+    </div>
+
+    <div class="info-box">
+      <h3>Location</h3>
+      <p>Larisa, Greece</p>
+    </div>
+  </div>
+
+  <div class="copyright">
+    <p>© 2026 L'elegance. All rights reserved.</p>
+  </div>
+</section>
+
+<script>
+  function reveal() {
+    var reveals = document.querySelectorAll(".reveal");
+    for (var i = 0; i < reveals.length; i++) {
+      var windowHeight = window.innerHeight;
+      var elementTop = reveals[i].getBoundingClientRect().top;
+      var elementVisible = 100;
+
+      if (elementTop < windowHeight - elementVisible && reveals[i].style.display !== 'none') {
+        reveals[i].classList.add("active");
+      }
+    }
+  }
+  window.addEventListener("scroll", reveal);
+
+  const buttons = document.querySelectorAll('.tab-btn');
+  const items = document.querySelectorAll('.menu-item');
+
+  function filterMenu(target) {
+    items.forEach(item => {
+      item.classList.remove('active');
+      if (item.getAttribute('data-category') === target) {
+        item.style.display = 'block';
+        setTimeout(() => item.classList.add('active'), 50);
+      } else {
+        item.style.display = 'none';
+      }
+    });
+  }
+
+  buttons.forEach(button => {
+    button.addEventListener('click', () => {
+      buttons.forEach(btn => btn.classList.remove('active'));
+      button.classList.add('active');
+      const target = button.getAttribute('data-target');
+      filterMenu(target);
+    });
+  });
+
+  filterMenu('starters');
+</script>
+<script src="js/app.js"></script>
 
 </body>
 </html>

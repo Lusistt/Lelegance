@@ -3,46 +3,97 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Reservation</title>
+  <title>Reservation | L'elegance</title>
 
-<link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css">
+  
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
 </head>
 <body>
 
+<header class="navbar">
+  <div class="nav-left">
+    <a href="reservation.html" class="gold-btn">Reserve</a>
+  </div>
+
+  <div class="logo">
+    <a href="index.html">L'elegance</a>
+  </div>
+
+  <div class="nav-right">
+    <a href="menu.html">Menu</a>
+    <a href="login.html">Login</a>
+  </div>
+</header>
+
 <section class="reservation-page">
 
-  <form class="reservation-form" action="reserve.php" method="POST">
+  <form class="reservation-form" id="res-form" onsubmit="handleReservation(event)">
 
-    <h1>Reserve Your Table</h1>
+    <h1 style="color: #c8a96b;">Reserve Your Table</h1>
 
-    <input type="date" name="date" required>
+    <!-- Εμφανίζεται ΟΤΑΝ ο χρήστης ΕΙΝΑΙ συνδεδεμένος -->
+    <div id="logged-in-section" style="display: none;">
+      <p style="text-align: center; color: #fff; margin-bottom: 20px;">
+        Welcome back, <strong id="user-display-name"></strong>!
+      </p>
 
-    <input type="time" name="time" required>
+      <input type="date" name="date" id="res-date" required>
 
-    <select name="guests" required>
-      <option value="">Guests</option>
-      <option>1</option>
-      <option>2</option>
-      <option>3</option>
-      <option>4</option>
-      <option>5</option>
-      <option>6</option>
-    </select>
-    
-    <select name="wine" required>
-  <option value="">Select Wine</option>
-  <option value="red">Red Wine</option>
-  <option value="white">White Wine</option>
-  <option value="rose">Rosé Wine</option>
-  <option value="champagne">Champagne</option>
-  <option value="none">No Wine</option>
-</select>
+      <input type="time" name="time" required>
 
-    <button type="submit">Continue</button>
+      <select name="guests" required>
+        <option value="">Guests</option>
+        <option value="1">1 Person</option>
+        <option value="2">2 People</option>
+        <option value="3">3 People</option>
+        <option value="4">4 People</option>
+        <option value="5">5 People</option>
+        <option value="6">6 People</option>
+      </select>
+      
+      <select name="wine" required>
+        <option value="">Select Wine Pairing</option>
+        <option value="chateau_margaux">Château Margaux (Red) - €180</option>
+        <option value="chablis_grand_cru">Chablis Grand Cru (White) - €110</option>
+        <option value="domaine_ott">Domaine Ott (Rosé) - €85</option>
+        <option value="dom_perignon">Dom Pérignon (Champagne) - €290</option>
+        <option value="none">No Wine Selection</option>
+      </select>
+
+      <button type="submit" class="gold-btn" style="width: 100%; margin-top: 20px; cursor: pointer;">Continue</button>
+    </div>
+
+    <!-- Εμφανίζεται ΟΤΑΝ ο χρήστης ΔΕΝ ΕΙΝΑΙ συνδεδεμένος (ακριβώς όπως είχες στην PHP) -->
+    <div id="logged-out-section" class="login-prompt" style="display: none; text-align: center; padding: 20px 0;">
+      <p style="color: #aaaaaa; margin-bottom: 25px; line-height: 1.6; font-size: 1.05rem;">
+        To complete your reservation and view your booking history, a personal account is required.
+      </p>
+      <a href="login.html" class="gold-btn" style="display: inline-block; text-decoration: none;">
+        Login to Your Account
+      </a>
+      <p style="margin-top: 20px; font-size: 0.9rem; color: #fff;">
+        Don't have an account? <a href="signup.html" style="color: #c8a96b; text-decoration: none;">Create one here</a>
+      </p>
+    </div>
 
   </form>
 
 </section>
+
+<script src="js/app.js"></script>
+<script>
+  const user = getCurrentUser();
+  if (user) {
+    document.getElementById('logged-in-section').style.display = 'block';
+    document.getElementById('user-display-name').textContent = user.first_name;
+    document.getElementById('res-date').min = new Date().toISOString().split('T')[0];
+  } else {
+    document.getElementById('logged-out-section').style.display = 'block';
+  }
+</script>
 
 </body>
 </html>

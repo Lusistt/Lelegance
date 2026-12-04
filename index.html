@@ -4,20 +4,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>L'elegance</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
 
-<link rel="stylesheet" href="css/style.css">
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
 </head>
-
-
 <body>
 
 <header class="navbar">
-
   <div class="nav-left">
     <a href="reservation.html" class="gold-btn">Reserve</a>
   </div>
@@ -28,61 +23,116 @@
 
   <div class="nav-right">
     <a href="menu.html">Menu</a>
-    <a href="login.php">Login</a>
+    <a href="login.html">Login</a>
   </div>
-
 </header>
 
 <section class="hero">
-
   <div class="overlay"></div>
-
   <div class="hero-content">
     <p class="subtitle">Fine Dining Experience</p>
     <h1>Where Every Plate Becomes Art</h1>
     <p class="hero-text">
       A luxury culinary experience inspired by modern European elegance.
     </p>
-
-    <a href="reservation.html" class="hero-btn">
-      Book Your Table
-    </a>
+    <a href="reservation.html" class="hero-btn">Book Your Table</a>
   </div>
-
 </section>
 
-<section class="about">
-
+<section class="about reveal">
   <div class="about-text">
     <p class="section-small">ABOUT US</p>
     <h2>Crafted With Passion</h2>
-
     <p>
       At L'elegance, every dish is a balance between precision,
       emotion, and unforgettable flavor.
     </p>
   </div>
-
   <div class="about-image">
-    <img src="images/aboutus.jpg">
+    <img src="images/aboutus.jpg" alt="About Us">
   </div>
-
 </section>
 
-<section class="featured">
-
+<section class="featured reveal">
   <div class="section-title">
     <p>FEATURED DISHES</p>
     <h2>Signature Creations</h2>
   </div>
 
   <div class="dish-grid">
-
     <div class="dish-card">
-      <img src="images/steak.jpg">
+      <img src="images/steak.jpg" alt="Wagyu Steak">
       <div class="dish-info">
         <h3>Wagyu Steak</h3>
         <p>Premium wagyu beef with truffle reduction.</p>
         <span>€68</span>
       </div>
+    </div>
+
+    <div class="dish-card">
+      <img src="images/pasta.jpg" alt="Truffle Pasta">
+      <div class="dish-info">
+        <h3>Truffle Pasta</h3>
+        <p>Handmade pasta with parmesan cream.</p>
+        <span>€38</span>
+      </div>
+    </div>
+
+    <div class="dish-card">
+      <img src="images/dessert.jpg" alt="Golden Chocolate">
+      <div class="dish-info">
+        <h3>Golden Chocolate</h3>
+        <p>Dark chocolate sphere with edible gold.</p>
+        <span>€22</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="info-footer reveal">
+  <div class="info-grid">
+    <div class="info-box">
+      <h3>L'elegance</h3>
+      <p>Modern fine dining experience inspired by European luxury cuisine.</p>
+    </div>
+    <div class="info-box">
+      <h3>Opening Hours</h3>
+      <p>Mon - Fri: 18:00 - 00:00</p>
+      <p>Sat - Sun: 17:00 - 01:00</p>
+    </div>
+    <div class="info-box">
+      <h3>Contact</h3>
+      <p>Phone: +30 000 000 000</p>
+      <p>Email: info@lelegance.com</p>
+    </div>
+    <div class="info-box">
+      <h3>Location</h3>
+      <p>Larisa, Greece</p>
+      <a href="menu.html" class="footer-link">View Full Menu</a>
+    </div>
+  </div>
+
+  <div class="copyright">
+    <p>© 2026 L'elegance. All rights reserved.</p>
+  </div>
+</section>
+
+<script src="js/app.js"></script>
+<script>
+  function reveal() {
+    var reveals = document.querySelectorAll(".reveal");
+    for (var i = 0; i < reveals.length; i++) {
+      var windowHeight = window.innerHeight;
+      var elementTop = reveals[i].getBoundingClientRect().top;
+      var elementVisible = 150; 
+      if (elementTop < windowHeight - elementVisible) {
+        reveals[i].classList.add("active");
+      }
+    }
+  }
+  window.addEventListener("scroll", reveal);
+  reveal();
+</script>
+
+</body>  
 </html>
